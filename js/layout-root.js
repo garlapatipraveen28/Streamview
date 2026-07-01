@@ -85,7 +85,13 @@ function injectLayout() {
       <p>Built with HTML5 · CSS3 · JS (ES6)</p>
     </div>
   </footer>
-  <div class="toast" id="toast"></div>`;
+  <div class="toast" id="toast"></div>
+  <div class="modal-overlay" id="movieModal" onclick="if(event.target===this) closeMovieDetails()">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeMovieDetails()">✕</button>
+      <div id="modalContentInner"></div>
+    </div>
+  </div>`;
 
   document.body.insertAdjacentHTML('afterbegin', navbarHTML);
   document.body.insertAdjacentHTML('beforeend', footerHTML);

@@ -395,3 +395,57 @@ h1,h2,h3,h4,h5 { line-height: 1.2; }
   .footer-bottom { flex-direction: column; text-align: center; }
   .page-hero { padding-top: calc(var(--nav-h) + 28px); }
 }
+
+/* ── 21. MOVIE DETAILS MODAL ─────────────────────────────── */
+.modal-overlay {
+  position: fixed; inset: 0; z-index: 10000;
+  background: rgba(0,0,0,0.8); backdrop-filter: blur(10px);
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; pointer-events: none; transition: opacity 0.3s ease;
+  padding: 20px;
+}
+.modal-overlay.active { opacity: 1; pointer-events: auto; }
+.modal-content {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); width: 100%; max-width: 800px;
+  max-height: 90vh; overflow-y: auto;
+  position: relative;
+  transform: translateY(30px); transition: transform 0.3s cubic-bezier(.34,1.56,.64,1);
+  display: flex; flex-direction: column;
+}
+.modal-overlay.active .modal-content { transform: translateY(0); }
+.modal-close {
+  position: absolute; top: 16px; right: 20px;
+  background: rgba(0,0,0,0.5); border: none; color: #fff;
+  width: 32px; height: 32px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem; cursor: pointer; z-index: 10;
+  transition: background 0.2s;
+}
+.modal-close:hover { background: var(--accent); }
+.modal-hero {
+  position: relative; height: 300px; background-size: cover; background-position: center;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0; overflow: hidden;
+}
+.modal-hero-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, var(--surface) 0%, transparent 100%);
+}
+.modal-hero-emoji {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 8rem;
+}
+.modal-body { padding: 30px; position: relative; z-index: 2; margin-top: -80px; }
+.modal-title { font-family: var(--font-display); font-size: 2.8rem; margin-bottom: 10px; letter-spacing: 2px; text-shadow: 0 4px 12px rgba(0,0,0,0.8); }
+.modal-meta { display: flex; align-items: center; gap: 14px; font-size: 0.9rem; color: var(--text-muted); margin-bottom: 24px; }
+.modal-meta span { display: flex; align-items: center; gap: 4px; }
+.modal-meta .rating { color: var(--gold); font-weight: 700; }
+.modal-desc { font-size: 0.95rem; line-height: 1.7; color: rgba(255,255,255,0.8); margin-bottom: 24px; }
+.modal-actions { display: flex; gap: 12px; }
+
+@media (max-width: 640px) {
+  .modal-hero { height: 200px; }
+  .modal-body { padding: 20px; margin-top: -50px; }
+  .modal-title { font-size: 2rem; }
+}
